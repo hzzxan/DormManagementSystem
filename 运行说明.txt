@@ -1,0 +1,36 @@
+========================================
+        学生宿舍管理系统 - 运行说明
+========================================
+
+一、运行环境
+- JDK 版本：JDK 21
+- 图形界面库：JavaFX 21 SDK
+- 开发工具：IntelliJ IDEA
+
+二、项目代码结构（src 目录）
+- Person.java        ：抽象人员基类
+- Admin.java         ：宿管员实体类（继承 Person）
+- Student.java       ：学生实体类（继承 Person）
+- Dorm.java          ：宿舍实体类（默认床位上限 DEFAULT_CAPACITY = 4）
+- DormException.java ：自定义业务异常类
+- DormManager.java   ：核心业务管理与本地文件 IO 持久化类
+- Main.java          ：JavaFX 图形用户界面与程序主入口
+
+三、IDEA 配置与运行步骤
+1. 用 IntelliJ IDEA 打开本项目，确认项目 SDK 已设为 JDK 21。
+2. 导入 JavaFX 依赖：
+   点击 File -> Project Structure -> Libraries -> 点击 "+" -> Java，
+   选择本地 JavaFX 21 SDK 目录下的 lib 文件夹并应用。
+3. 配置运行参数（VM options）：
+   打开 Main.java -> 点击右上角运行配置 -> Edit Configurations ->
+   点击 Modify options 勾选 Add VM options，在输入框填入：
+   --module-path "你的JavaFX路径\lib" --add-modules javafx.controls
+   （请将引号内路径替换为本机实际的 javafx-sdk\lib 路径）
+4. 运行 Main.java 的 main 方法即可启动系统。
+
+四、默认账号与测试数据说明
+- 默认管理员账号：admin
+- 默认管理员密码：123456（连续输错 3 次程序自动退出）
+- 数据持久化：首次运行若项目根目录下无 students.txt，系统会自动初始化
+  101、102、103 三间宿舍及 4 条测试学生数据；后续每次入住、离校、返校、
+  退宿操作都会实时保存至根目录的 students.txt 文件中。
